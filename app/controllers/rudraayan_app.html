@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rudraayan Inventory Dashboard</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#454749",
+                        "tertiary-container": "#585b5c",
+                        "secondary-fixed": "#e2e2e5",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "surface-container": "#efedf6",
+                        "primary-fixed": "#dee0ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fbf8ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "inverse-on-surface": "#f2eff9",
+                        "surface-container-low": "#f4f2fc",
+                        "secondary": "#5d5e61",
+                        "secondary-fixed-dim": "#c6c6c9",
+                        "on-surface": "#1a1b22",
+                        "inverse-surface": "#2f3037",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#d1d3d4",
+                        "surface-dim": "#dbd9e2",
+                        "outline-variant": "#c5c5d4",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "inverse-primary": "#bac3ff",
+                        "secondary-container": "#e2e2e5",
+                        "surface-tint": "#4355b9",
+                        "surface-container-highest": "#e3e1ea",
+                        "on-surface-variant": "#454652",
+                        "on-primary-container": "#cacfff",
+                        "tertiary": "#414345",
+                        "on-secondary-container": "#636467",
+                        "tertiary-fixed": "#e1e3e4",
+                        "outline": "#757684",
+                        "surface-variant": "#e3e1ea",
+                        "on-background": "#1a1b22",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#191c1d",
+                        "surface": "#fbf8ff",
+                        "primary": "#24389c",
+                        "surface-container-high": "#e9e7f0",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fbf8ff",
+                        "primary-container": "#3f51b5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-secondary-fixed": "#1a1c1e",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-margin": "32px",
+                        "stack-sm": "12px",
+                        "base": "8px",
+                        "stack-lg": "48px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display": ["44px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fbf8ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d4; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm flex justify-between items-center px-container-margin h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-150 ease-in-out p-2 rounded-full hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">Rudraayan</h1>
+</div>
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-2 w-1/3 mx-8 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-sm text-body-sm" placeholder="Search SKUs, products..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-secondary-container transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up headshot of a confident e-commerce inventory manager. The lighting is soft and natural, emphasizing a professional yet approachable demeanor. The background is a blurred, high-end office setting with modern glass partitions. The overall aesthetic is clean and corporate, matching the brand's sophisticated indigo and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5dEBUxpA4F1YRCi2g4kMsaurVt34ghkWzyQPjVmB1ghlpCdNlKF9JJUSmHbnKM2CPtdtvSaUptcEA_6irgw54A_Rf7YOg_QPiNhiHM5ISS7i5rodVm8quTgCC2vRwVxwsgiIKIZwwcVFRptLQ6hTP-wibmgxZoW7__yY0hJx7d0Lb0RGX4gg9Jm2MFpZlh5JXrFvXFWdvTjriXDa81_Qnv59iBEtLt_Gh2B9TeJxFVz7m1yjFfvoAZwMYLcx-T9QmA8DWK9UugPv8"/>
+</div>
+</div>
+</header>
+<main class="mt-20 px-container-margin max-w-7xl mx-auto space-y-stack-lg pb-10">
+<!-- Mobile Search Prompt (Visible only on mobile) -->
+<div class="md:hidden pt-4">
+<div class="flex items-center bg-surface-container rounded-xl px-4 py-3 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-body-md" placeholder="Search inventory..." type="text"/>
+</div>
+</div>
+<!-- Metrics Row -->
+<section class="overflow-x-auto custom-scrollbar pb-2">
+<div class="flex gap-gutter min-w-max md:min-w-0 md:grid md:grid-cols-4">
+<!-- Total Stock -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm min-w-[240px] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg" data-weight="fill">inventory_2</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Total Stock</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg text-headline-lg">2,450</h2>
+<p class="text-primary font-label-md text-label-md mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span> +3.2% from last week
+                        </p>
+</div>
+</div>
+<!-- Low Stock -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm min-w-[240px] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error p-2 bg-error-container rounded-lg" data-weight="fill">warning</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Low Stock</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg text-headline-lg">12 <span class="text-body-sm font-normal text-on-surface-variant">Items</span></h2>
+<p class="text-error font-label-md text-label-md mt-1">Requires urgent restock</p>
+</div>
+</div>
+<!-- Pending Orders -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm min-w-[240px] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary-fixed rounded-lg" data-weight="fill">shopping_cart</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Pending Orders</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg text-headline-lg">45</h2>
+<p class="text-on-surface-variant font-label-md text-label-md mt-1">8 processing today</p>
+</div>
+</div>
+<!-- Today's Sales -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm min-w-[240px] flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg" data-weight="fill">payments</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Today's Sales</span>
+</div>
+<div class="mt-4">
+<h2 class="font-headline-lg text-headline-lg">₹12,500</h2>
+<p class="text-primary font-label-md text-label-md mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span> 15% increase
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Recent Stock Updates (Main Content) -->
+<div class="lg:col-span-8 space-y-stack-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Stock Updates</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Product</th>
+<th class="px-6 py-4">Stock</th>
+<th class="px-6 py-4">Price</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Item 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Blue Cotton Kurta" class="w-full h-full object-cover" data-alt="A high-quality studio photograph of a vibrant Blue Cotton Kurta with intricate white embroidery around the neckline. The garment is displayed on a clean, neutral grey background, highlighted with crisp, high-key lighting that emphasizes the fine fabric texture and rich indigo hues. The composition is professional and fashion-focused, aligning with a premium e-commerce catalog style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEPEWzX9HF1oX-Fecjjh6MMLx74W0FYkdirt4bNNfFZngt0L8_9swjqm4Ummw5C4VnQkhnB4go9KwHhKrtRpR6ypgeeRnbIFVOMpdIOrYC2lv8bRHjjxlLcoprt5GATIrLThHw3zz5F9nCrXpzNaVb2eCkcG6AmVtQ2qIkPJMxkzQtkqaFe2NYscSiWLKRJUknARbj8HigkyVDljowt_KS0bfx2JlZa0KA8hToD2ysWGQbgrbFv4MkZvrbKIwEOnSxh74A0feD2PM4"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Cotton Kurta - Blue</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">SKU: RD-KT-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">124 Units</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹1,850</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full font-label-sm text-label-sm">In Stock</span>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Red Silk Saree" class="w-full h-full object-cover" data-alt="An elegant Red Silk Saree with shimmering gold brocade borders, showcased on a minimalist white pedestal. The lighting is dramatic yet soft, creating gentle shadows that reveal the luxurious drape and silk sheen of the fabric. The rich red color is deep and saturated, contrasting beautifully with the clean, modern environment of a high-end clothing boutique." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNJtTxZf9Rrtj4tD80RWnbK-Ol1Zk4_MduOZENuF6LBcyl8_xm3ds-TZfmwixlHEokJm0ZkBbRv4FqESdXlTxuoEaqNfUGqNAR_-ZIkfSwV3dqcz8EG4RCmQPq59Kn-kV87c-GNn57dYFde_88NlTrcCpH1vi6-AgXr-AS7EkzwLwNtHpqwNA_K61Wc3Oj8F3llH1_jYcFfvbkn65ydA0gRcVw_YzpdUckhGbB34WdDwJJ440u3A2LB7FpU9MnDApxXw3pm5SJrktw"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Silk Saree - Red</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">SKU: RD-SR-045</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">86 Units</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹4,200</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full font-label-sm text-label-sm">In Stock</span>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Linen Shirt White" class="w-full h-full object-cover" data-alt="A premium white linen shirt for men, presented with professional flat-lay styling on a textured light-wood surface. The image uses bright, diffuse natural lighting to showcase the breathable linen weave and impeccable tailoring. The overall look is airy and refined, symbolizing the 'Rudraayan' brand's commitment to high-quality natural materials and sophisticated clothing design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIop8UabZWBBpI6c-SocsXQA7lzfYZ-C-fg_U4HKDP2mvUQHIqCGGMduXlb9PpmXgLQW80xlOVR65m6ADK8HAkfSLwQqbTzd20SArvSp28T0EzRdI_ZscQS1f-w4-GqcGQGt2zS6rppg2rKvwea5we8NpdbUxVFMoWjM-95vs3KHbV4ugwX0SIrQ-r_u7jwLc-99xMEL6XC_EGrKAz6w3PJovEdefswZ9cF_l4oPwbFTxLEpI-Lz12UKB0TdThQ9X_kpG3nSBRkBed"/>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Linen Shirt - White</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm">SKU: RD-SH-092</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-body-md text-body-md">12 Units</td>
+<td class="px-6 py-4 font-body-md text-body-md">₹2,100</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-error-container text-error rounded-full font-label-sm text-label-sm">Low Stock</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Low Stock Alerts -->
+<aside class="lg:col-span-4 space-y-stack-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-sm text-headline-sm text-error">Low Stock Alerts</h3>
+<span class="bg-error text-on-error rounded-full px-2 py-0.5 text-label-sm font-bold">12</span>
+</div>
+<div class="space-y-4">
+<!-- Alert Item 1 -->
+<div class="bg-error-container/20 border border-error/20 p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Bandhani Dupatta" class="w-full h-full object-cover" data-alt="A detailed close-up of a traditional Bandhani Dupatta featuring intricate tie-dye patterns in emerald green and yellow. The fabric is softly folded, catching the light to show the unique texture of the handmade knots. The lighting is warm and evocative, creating a rich, culturally authentic feel that highlights the craftsmanship of the Rudraayan clothing brand's artisanal collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZRKnx9lFh6mNS-_rklzAsX1is6Wod-wvrRxL7yhqllAZ11QrfHhVU0v6j3Zpc56YI2zQQE2CwoO6jXhM9_vnnJed6wmaEKISju8-Wse7r7YEp-x2iUAlhKI59GhevvViDtvpn-KvLgqkw3doSVgTvLqBgBcutUkW3QH8KakKCCA7ZsVEn4-q5DjpbMHyIZ4bu_ULAK6Y7kDhH-jHBH7NPS8Mlg5gVWege9ZFAOjhnTfhtkZjw8AaZh5MVNEiQPkZMwB1uNF4TBzJt"/>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold">Bandhani Dupatta</p>
+<p class="text-error font-label-sm text-label-sm">3 Units left</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">Restock</button>
+</div>
+<!-- Alert Item 2 -->
+<div class="bg-error-container/20 border border-error/20 p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Cotton Trousers" class="w-full h-full object-cover" data-alt="Modern slim-fit cotton trousers in a classic beige color, neatly pressed and hanging in a bright, minimalist wardrobe setting. The lighting is clean and professional, emphasizing the garment's structure and quality stitching. The environment reflects an orderly and high-end retail atmosphere, using a palette of soft neutrals and cool shadows to maintain a sophisticated aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuI1-e2WXzUjE8uz2EFgqbXs6QrW2tuLmL-74z_fr1OZlEQi6vf5s-j2TwuF5ln1_GJi8fLs6m8Ns_5jCu370cj1UY6hUzPWNSn9SSbbIDDqGNfQ15Sf-gQrlpNq4Mb5awmNzvfXaYZ8UsLQzlwzmY9hya1uWWJ4ngUJlCnebEA8wQH3myz2VdR8wOmqdbaF6C09iWeZ5ZG-96iTU7gdXEJCq_Rkrggqwsn66szNOmnU0KIRp1DsS65CUx28YYF1ZBRhnz4G1CNkpb"/>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold">Cotton Trousers - Beige</p>
+<p class="text-error font-label-sm text-label-sm">2 Units left</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">Restock</button>
+</div>
+<!-- Alert Item 3 -->
+<div class="bg-error-container/20 border border-error/20 p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden">
+<img alt="Embroidered Vest" class="w-full h-full object-cover" data-alt="An ornate embroidered vest featuring golden thread work on a velvet navy blue base, displayed on a wooden mannequin. The lighting is directional and dramatic, highlighting the three-dimensional texture of the embroidery. This image evokes luxury and traditional craftsmanship, perfectly fitting the high-end boutique identity of the Rudraayan brand and its specialized clothing inventory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_NW0Ig-p_VFc7Bco6rm4QTSvjkxZ_MUgvlSnWGlmccveUbCFCL0aMmowXrKqB3L1Btu2fikNSU4WZLfkmfPG8QTxL3Niqy6DSpnuvLEJ3gsE8KZG7T_Jo36bgBx2qjqcAkOwtGGMzfx3kspECdIvLNbNUKjqIrZGfPSbtoWm7ay_SyGHid_3p6RwzJDiuoXXTgZG0n-rbCovVEwGRxePeFj_91kZrCcFKsu2WbyZbdO0FyftEF3YPQiIrLiTIcqIDDpQuEaFShoQ7"/>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-bold">Embroidered Vest</p>
+<p class="text-error font-label-sm text-label-sm">4 Units left</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-transform">Restock</button>
+</div>
+</div>
+<!-- Low Stock Analytics Prompt -->
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-sm text-headline-sm">Optimize Inventory</h4>
+<p class="font-body-sm text-body-sm mt-2 opacity-90">Based on last month's data, you should restock Kurta - Blue by 50 units for the festive season.</p>
+<button class="mt-4 bg-surface text-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2">
+                            See Report <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Decorative Background Element -->
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl opacity-10 rotate-12">analytics</span>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-2 px-gutter bg-surface z-50 rounded-t-xl border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-weight="fill">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+</nav>
+<!-- FAB for quick stock entry (Mobile Only) -->
+<button class="md:hidden fixed bottom-24 right-6 bg-primary text-on-primary w-14 h-14 rounded-2xl shadow-xl flex items-center justify-center active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<script>
+        // Simple search interactivity
+        const searchInputs = document.querySelectorAll('input[type="text"]');
+        searchInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('border-primary');
+                input.parentElement.classList.remove('border-outline-variant');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('border-primary');
+                input.parentElement.classList.add('border-outline-variant');
+            });
+        });
+
+        // Mock interaction for restock buttons
+        const restockButtons = document.querySelectorAll('button:contains("Restock")');
+        restockButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const parent = btn.parentElement;
+                btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span>';
+                setTimeout(() => {
+                    btn.innerText = 'Added';
+                    btn.classList.remove('bg-primary');
+                    btn.classList.add('bg-on-surface-variant');
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>
